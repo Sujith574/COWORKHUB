@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoWorkHub – Coworking Space Management Platform</title>
+  <meta name="description" content="Book flexible workspaces, desks, and meeting rooms with ease. Manage bookings, workspaces, and view real-time occupancy statistics.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-overlay">
+    <div class="spinner"></div>
+    <p style="font-weight: 600; font-size: 1.1rem; color: var(--primary);">Loading CoWorkHub...</p>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        CoWorkHub
+        <span class="logo-dot"></span>
+      </a>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active" id="nav-home">Home</a></li>
+        <li><a href="#workspaces" class="nav-link" id="nav-workspaces">Workspaces</a></li>
+        <li><a href="#membership" class="nav-link" id="nav-membership">Membership</a></li>
+        <li><a href="#bookings" class="nav-link" id="nav-bookings">Bookings</a></li>
+        <li><a href="#dashboard" class="nav-link" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="#contact" class="nav-link" id="nav-contact">Contact</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <!-- Date Time Info -->
+        <div class="header-datetime" id="header-datetime">
+          <span id="header-date">--/--/----</span>
+          <span id="header-time" style="font-size: 0.75rem; color: var(--text-tertiary);">00:00:00 AM</span>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button class="theme-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon-light"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="hamburger" id="hamburger-menu" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero / Landing Section -->
+    <section id="home" class="hero">
+      <div class="container hero-wrapper">
+        <div class="hero-content animate-slide-up">
+          <h1>Find Your Perfect <span>Workspace</span></h1>
+          <p>Book coworking desks, private cabins, and state-of-the-art meeting rooms with ease. Choose a plan that matches your hustle.</p>
+          <div class="hero-buttons">
+            <a href="#workspaces" class="btn btn-primary" id="btn-explore">Explore Spaces</a>
+            <a href="#bookings" class="btn btn-secondary" id="btn-book-now">Book Now</a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper animate-fade-in">
+          <div class="hero-svg-card">
+            <!-- Modern Illustration SVG representing collaborative spaces -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+              <!-- Background Grid -->
+              <rect x="0" y="0" width="500" height="400" fill="none"/>
+              <defs>
+                <linearGradient id="grad-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#eff6ff"/>
+                  <stop offset="100%" stop-color="#f5f3ff"/>
+                </linearGradient>
+              </defs>
+              <!-- Workspace table outline -->
+              <rect x="50" y="240" width="400" height="20" rx="10" fill="url(#grad-accent)"/>
+              <rect x="120" y="260" width="30" height="100" fill="#cbd5e1" rx="5"/>
+              <rect x="350" y="260" width="30" height="100" fill="#cbd5e1" rx="5"/>
+              <line x1="50" y1="250" x2="450" y2="250" stroke="#1e293b" stroke-width="4"/>
+              
+              <!-- Monitors -->
+              <rect x="100" y="140" width="100" height="70" rx="5" fill="#1e293b"/>
+              <rect x="110" y="150" width="80" height="50" fill="#93c5fd"/>
+              <rect x="140" y="210" width="20" height="30" fill="#475569"/>
+              
+              <rect x="300" y="140" width="100" height="70" rx="5" fill="#1e293b"/>
+              <rect x="310" y="150" width="80" height="50" fill="#c084fc"/>
+              <rect x="340" y="210" width="20" height="30" fill="#475569"/>
+
+              <!-- Cozy Desk items -->
+              <circle cx="230" cy="225" r="8" fill="#f59e0b" />
+              <rect x="228" y="228" width="4" height="12" fill="#d97706" />
+
+              <rect x="260" y="215" width="25" height="25" rx="3" fill="#cbd5e1" />
+              <line x1="265" y1="220" x2="280" y2="220" stroke="#475569" stroke-width="2"/>
+              <line x1="265" y1="225" x2="275" y2="225" stroke="#475569" stroke-width="2"/>
+
+              <!-- Office Chairs -->
+              <path d="M 120 320 L 120 280 L 180 280 L 180 320" fill="none" stroke="url(#grad-accent)" stroke-width="8" stroke-linecap="round"/>
+              <rect x="130" y="270" width="40" height="35" rx="5" fill="#7c3aed"/>
+              <rect x="135" y="245" width="30" height="30" rx="3" fill="#2563eb"/>
+
+              <path d="M 320 320 L 320 280 L 380 280 L 380 320" fill="none" stroke="url(#grad-accent)" stroke-width="8" stroke-linecap="round"/>
+              <rect x="330" y="270" width="40" height="35" rx="5" fill="#2563eb"/>
+              <rect x="335" y="245" width="30" height="30" rx="3" fill="#7c3aed"/>
+
+              <!-- Hanging Lamps -->
+              <line x1="150" y1="0" x2="150" y2="60" stroke="#475569" stroke-width="2"/>
+              <path d="M 130 60 Q 150 40 170 60 Z" fill="#f59e0b"/>
+              <circle cx="150" cy="65" r="6" fill="#fef08a"/>
+
+              <line x1="350" y1="0" x2="350" y2="60" stroke="#475569" stroke-width="2"/>
+              <path d="M 330 60 Q 350 40 370 60 Z" fill="#f59e0b"/>
+              <circle cx="350" cy="65" r="6" fill="#fef08a"/>
+
+              <!-- Plants -->
+              <rect x="40" y="280" width="30" height="50" rx="5" fill="#b45309"/>
+              <path d="M 40 280 Q 20 250 35 240 Q 55 240 55 280 Z" fill="#10b981"/>
+              <path d="M 55 280 Q 75 250 60 240 Q 40 240 45 280 Z" fill="#059669"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose CoWorkHub?</h2>
+          <p>We provide modern, high-speed, and flexible spaces designed to boost your productivity and collaboration.</p>
+        </div>
+        <div class="grid-3 benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            </div>
+            <h3>Flexible Workspaces</h3>
+            <p>From hot desks to dedicated cabins, choose what suits your current business or project requirements best.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </div>
+            <h3>Meeting Rooms</h3>
+            <p>High-tech conference tables, presentation setups, and soundproof cabins for seamless discussions.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <h3>Premium Amenities</h3>
+            <p>Super-fast Wi-Fi, bottomless gourmet coffee, security access, secure parking, and gaming zones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Workspaces Section -->
+    <section id="workspaces">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Shared Spaces</h2>
+          <p>Book fully functional, professionally maintained workspaces instantly. Filter spaces based on your preferred location.</p>
+        </div>
+
+        <div class="workspace-controls">
+          <div class="search-filter-box">
+            <!-- Search bar -->
+            <div class="search-input-wrapper">
+              <input type="text" id="workspace-search" placeholder="Search by name or location...">
+              <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <!-- Location filter -->
+            <select id="location-filter" class="filter-select">
+              <option value="All">All Locations</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" id="workspace-grid">
+          <!-- Dynamic Workspace Cards injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Membership Plans -->
+    <section id="membership" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Membership Plans</h2>
+          <p>Unlock ultimate perks and get permanent access to modern facilities with zero hidden charges.</p>
+        </div>
+        
+        <div class="grid-3 pricing-grid">
+          <!-- Plan 1 -->
+          <div class="pricing-card">
+            <h3 class="plan-name">Basic Pass</h3>
+            <div class="plan-price">₹999<span>/month</span></div>
+            <ul class="plan-features">
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Flexible Desk access (5 days/mo)</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> High-speed Internet access</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Free Gourmet Coffee</li>
+              <li style="text-decoration: line-through; opacity: 0.5;"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg> Meeting Room usage</li>
+              <li style="text-decoration: line-through; opacity: 0.5;"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg> Mail handling service</li>
+            </ul>
+            <button class="btn btn-secondary btn-select-plan" data-plan="Basic" data-price="999">Select Plan</button>
+          </div>
+
+          <!-- Plan 2 -->
+          <div class="pricing-card popular">
+            <h3 class="plan-name">Standard Pass</h3>
+            <div class="plan-price">₹1,999<span>/month</span></div>
+            <ul class="plan-features">
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Hot Desk access (Unlimited)</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> High-speed Internet access</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Free Coffee & Snacks</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Meeting Rooms (4 Hours/mo)</li>
+              <li style="text-decoration: line-through; opacity: 0.5;"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg> Mail handling service</li>
+            </ul>
+            <button class="btn btn-primary btn-select-plan" data-plan="Standard" data-price="1999">Select Plan</button>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="pricing-card">
+            <h3 class="plan-name">Premium Pass</h3>
+            <div class="plan-price">₹3,999<span>/month</span></div>
+            <ul class="plan-features">
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Dedicated Desk & Chair</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> 24/7 Access & Fast Wi-Fi</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Free Premium Refreshments</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Unlimited Meeting Rooms</li>
+              <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> Mail & Front Desk Services</li>
+            </ul>
+            <button class="btn btn-secondary btn-select-plan" data-plan="Premium" data-price="3999">Select Plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Booking Form Section -->
+    <section id="bookings">
+      <div class="container">
+        <div class="section-header">
+          <h2>Secure Your Space</h2>
+          <p>Fill out the registration details below to reserve your workspace or meeting room instantly.</p>
+        </div>
+
+        <div class="booking-container">
+          <div class="booking-form-header">
+            <h3>Reservation Details</h3>
+            <p>Real-time booking using Local Storage simulation</p>
+          </div>
+          
+          <div class="booking-form-content">
+            <form id="booking-form" novalidate>
+              <div class="form-grid">
+                <!-- Name -->
+                <div class="form-group">
+                  <label for="booking-name">Full Name *</label>
+                  <input type="text" id="booking-name" required placeholder="Enter your full name">
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                  <label for="booking-email">Email Address *</label>
+                  <input type="email" id="booking-email" required placeholder="name@example.com">
+                </div>
+
+                <!-- Workspace selection -->
+                <div class="form-group">
+                  <label for="booking-workspace">Select Workspace *</label>
+                  <select id="booking-workspace" required>
+                    <option value="" disabled selected>Choose a workspace</option>
+                  </select>
+                </div>
+
+                <!-- Desk Type -->
+                <div class="form-group">
+                  <label for="booking-desk-type">Desk / Space Type *</label>
+                  <select id="booking-desk-type" required>
+                    <option value="Hot Desk">Hot Desk</option>
+                    <option value="Dedicated Desk">Dedicated Desk</option>
+                    <option value="Private Cabin">Private Cabin</option>
+                  </select>
+                </div>
+
+                <!-- Meeting Room -->
+                <div class="form-group">
+                  <label for="booking-meeting-room">Need Meeting Room Access? *</label>
+                  <select id="booking-meeting-room" required>
+                    <option value="No">No</option>
+                    <option value="Yes">Yes (+₹500/hr)</option>
+                  </select>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                  <label for="booking-date">Reservation Date *</label>
+                  <input type="date" id="booking-date" required>
+                </div>
+
+                <!-- Time -->
+                <div class="form-group">
+                  <label for="booking-time">Check-In Time *</label>
+                  <input type="time" id="booking-time" required>
+                </div>
+
+                <!-- Duration -->
+                <div class="form-group">
+                  <label for="booking-duration">Duration (Days) *</label>
+                  <input type="number" id="booking-duration" min="1" max="30" value="1" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Book Workspace Now</button>
+            </form>
+
+            <!-- Success Confirmation Card (Hidden by default) -->
+            <div id="booking-success-card" class="conf-card d-none">
+              <div class="conf-icon">✓</div>
+              <h3>Booking Successful!</h3>
+              <p>Your desk reservation has been confirmed and saved.</p>
+              
+              <div class="conf-details" id="conf-details-content">
+                <!-- Injected via script -->
+              </div>
+              
+              <button class="btn btn-secondary" id="btn-another-booking">Make Another Booking</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. My Bookings Section -->
+    <section id="my-bookings-section" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>My Active Bookings</h2>
+          <p>Review, modify, or cancel your upcoming coworking reservations.</p>
+        </div>
+
+        <div class="grid-3 bookings-grid" id="my-bookings-container">
+          <!-- Dynamic booking cards injected by JS -->
+        </div>
+
+        <div id="no-bookings-message" class="text-center d-none" style="padding: 3rem; background: var(--bg-primary); border-radius: var(--border-radius-lg); border: 1px solid var(--border-color);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="1.5" style="margin-bottom: 1rem;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <p style="font-weight: 600; color: var(--text-secondary);">No active bookings found.</p>
+          <a href="#bookings" class="btn btn-primary btn-sm mt-4">Make Your First Booking</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Owner Dashboard -->
+    <section id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <h2>Owner Dashboard</h2>
+          <p>Monitor global occupancy levels, booking records, revenue statistics, and live coworking logistics.</p>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="dashboard-grid">
+          <!-- Card 1 -->
+          <div class="stat-card">
+            <div class="stat-icon primary">🏢</div>
+            <div class="stat-info">
+              <h4>Total Spaces</h4>
+              <div class="stat-val" id="stat-total-spaces">0</div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="stat-card">
+            <div class="stat-icon purple">📅</div>
+            <div class="stat-info">
+              <h4>Total Bookings</h4>
+              <div class="stat-val" id="stat-total-bookings">0</div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="stat-card">
+            <div class="stat-icon success">🟢</div>
+            <div class="stat-info">
+              <h4>Available Seats</h4>
+              <div class="stat-val" id="stat-available-seats">0</div>
+            </div>
+          </div>
+          <!-- Card 4 -->
+          <div class="stat-card">
+            <div class="stat-icon danger">🔴</div>
+            <div class="stat-info">
+              <h4>Occupied Seats</h4>
+              <div class="stat-val" id="stat-occupied-seats">0</div>
+            </div>
+          </div>
+          <!-- Card 5 -->
+          <div class="stat-card">
+            <div class="stat-icon warning">💰</div>
+            <div class="stat-info">
+              <h4>Est. Revenue</h4>
+              <div class="stat-val" id="stat-revenue">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Charts & Occupancy visualizers -->
+        <div class="dashboard-charts">
+          <!-- Pie Chart -->
+          <div class="chart-card">
+            <h3>Occupancy Distribution</h3>
+            <div class="chart-container-radial">
+              <div class="css-circular-chart" id="occupancy-pie-chart">
+                <div class="chart-center-label">
+                  <div class="chart-percent" id="occupancy-percentage-label">0%</div>
+                  <div class="chart-subtitle">Occupied</div>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-dot occupied"></span>
+                  <span>Occupied Seats</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot available"></span>
+                  <span>Available Seats</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bars Occupancy per Workspace -->
+          <div class="chart-card">
+            <h3>Workspace Occupancy Rates</h3>
+            <div class="progress-list" id="dashboard-progress-container">
+              <!-- Injected dynamically per workspace -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Workspace Management (CRUD Interface) -->
+        <div style="margin-top: 3rem; margin-bottom: 3rem;">
+          <div class="section-header" style="margin-bottom: 2rem; text-align: left; max-width: 100%;">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Workspace Management</h3>
+            <p>Add, edit, or delete coworking hub records. Live synced to local storage.</p>
+          </div>
+
+          <div class="management-actions">
+            <button class="btn btn-primary" id="btn-add-workspace-modal">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Add New Workspace
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Workspace Name</th>
+                  <th>Location</th>
+                  <th>Total Seats</th>
+                  <th>Price / Day</th>
+                  <th>Facilities</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="workspace-crud-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 9. Booking History Table -->
+        <div>
+          <div class="section-header" style="margin-bottom: 2rem; text-align: left; max-width: 100%;">
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Full Booking Records</h3>
+            <p>Search, sort, and filter all system reservations.</p>
+          </div>
+
+          <div class="history-controls">
+            <div class="history-search-filter">
+              <!-- Search bar -->
+              <input type="text" id="history-search" placeholder="Search by name, ID or space..." style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--bg-primary); color: var(--text-primary); flex-grow: 1;">
+              
+              <!-- Filter status -->
+              <select id="history-filter-status" class="filter-select" style="min-width: 130px; padding: 0.5rem 1rem;">
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
+            <!-- Sorting selector -->
+            <select id="history-sort" class="filter-select" style="min-width: 160px; padding: 0.5rem 1rem;">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="price-desc">Revenue (High-Low)</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Customer Name</th>
+                  <th>Workspace Name</th>
+                  <th>Date & Time</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Testimonials Section -->
+    <section class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Loved by Professionals</h2>
+          <p>See how our digital nomads and growing startups leverage CoWorkHub daily.</p>
+        </div>
+        
+        <div class="grid-3 testimonials-grid">
+          <!-- Card 1 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-rating">★★★★★</div>
+              <p class="testimonial-text">"Super easy scheduling interface. The dedicated desks are ergonomic and the environment is very peaceful for video calls."</p>
+            </div>
+            <div class="testimonial-user">
+              <div class="testimonial-avatar">AK</div>
+              <div class="testimonial-user-info">
+                <h4>Aditya Kumar</h4>
+                <p>Lead Engineer, FinTech</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-rating">★★★★★</div>
+              <p class="testimonial-text">"CoWorkHub solved our hybrid team's meeting room requirements. We book the Hyderabad tech hub room every Friday without hassle."</p>
+            </div>
+            <div class="testimonial-user">
+              <div class="testimonial-avatar">SR</div>
+              <div class="testimonial-user-info">
+                <h4>Sneha Reddy</h4>
+                <p>Founder, Design Studio</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-rating">★★★★☆</div>
+              <p class="testimonial-text">"The Standard Pass is extremely cost-effective. Excellent coffee selection, lightning fast internet, and high-quality networking events."</p>
+            </div>
+            <div class="testimonial-user">
+              <div class="testimonial-avatar">RS</div>
+              <div class="testimonial-user-info">
+                <h4>Rohan Sharma</h4>
+                <p>Freelance Copywriter</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ Section (Accordion) -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Got questions about booking, safety, memberships, or cancellations? We have got you covered.</p>
+        </div>
+        
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              How does the booking confirmation work?
+              <span class="faq-icon-arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Once you submit the booking form, our system immediately processes the request, reserves the seat, deducts it from the available seat count, and stores the details inside your local web storage. A confirmation page is presented instantly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can I modify or cancel my booking reservation?
+              <span class="faq-icon-arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Yes, you can edit the reservation dates/duration or cancel it entirely under the "My Bookings" section. Canceling a booking will restore the occupied seats back to the workspace.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              What does the membership plan cover?
+              <span class="faq-icon-arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Memberships cover desk allocations, high-speed Wi-Fi, refreshments, office assistance, and custom credits for booking conference rooms depending on the level (Basic, Standard, Premium).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Is there any physical database in this prototype?
+              <span class="faq-icon-arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              No. This is a fully frontend-driven application prototype designed for college project simulations. All booking information, workspaces, and configurations are securely cached in your web browser's Local Storage.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              Can I add new workspaces to the search index?
+              <span class="faq-icon-arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Yes, using the Owner Dashboard you can create new workspaces, configure seats, pricing, amenities, and edit/delete existing structures in real-time.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact Section -->
+    <section id="contact" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Get In Touch</h2>
+          <p>Reach out for bulk bookings, startup partnerships, or technical support inquiries.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-method">
+              <div class="contact-icon">📍</div>
+              <div class="contact-details">
+                <h4>Main Office</h4>
+                <p>Tech Park Phase 2, Gachibowli, Hyderabad, India</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-details">
+                <h4>Email Address</h4>
+                <p>support@coworkhub.com</p>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <div class="contact-icon">📞</div>
+              <div class="contact-details">
+                <h4>Contact Number</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-container">
+            <form id="contact-form" novalidate>
+              <div class="form-group mb-4">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" required placeholder="Enter your name">
+              </div>
+              <div class="form-group mb-4">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" required placeholder="Enter your email address">
+              </div>
+              <div class="form-group mb-4">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="4" required placeholder="How can we help you?" style="padding: 0.75rem 1rem; border: 1px solid var(--border-color); background-color: var(--bg-secondary); color: var(--text-primary); border-radius: var(--border-radius-md); transition: all var(--transition-fast); resize: vertical;"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-column">
+          <a href="#home" class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            CoWorkHub
+          </a>
+          <p class="footer-desc">Premium coworking management simulation. Book modern spaces, configure hub parameters, and track occupancy levels in real-time.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+            <a href="#" class="social-icon" aria-label="Twitter">TW</a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">LN</a>
+            <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#workspaces">Explore Spaces</a></li>
+            <li><a href="#membership">Membership Pricing</a></li>
+            <li><a href="#bookings">Book A Desk</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#dashboard">Owner Dashboard</a></li>
+            <li><a href="#about">About System</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+            <li><a href="#">Security Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Locations</h4>
+          <ul class="footer-links">
+            <li><a href="#">Hyderabad Tech Hub</a></li>
+            <li><a href="#">Bengaluru Central</a></li>
+            <li><a href="#">Mumbai Business Park</a></li>
+            <li><a href="#">Delhi Nomad Studio</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 CoWorkHub. Built with Vanilla Web Technologies. All Rights Reserved.</p>
+        <p>College Mini Project Prototype</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Workspace CRUD Modal (Add / Edit Workspace) -->
+  <div class="modal-overlay" id="workspace-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="workspace-modal-title">Add Workspace</h3>
+        <button class="modal-close" id="workspace-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="workspace-modal-form" novalidate>
+          <input type="hidden" id="crud-workspace-id">
+          
+          <div class="form-group mb-4">
+            <label for="crud-name">Workspace Name *</label>
+            <input type="text" id="crud-name" required placeholder="e.g. Innovator Room">
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="crud-location">Location *</label>
+            <input type="text" id="crud-location" required placeholder="e.g. Hyderabad">
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="crud-seats">Total Seats *</label>
+            <input type="number" id="crud-seats" min="1" max="500" required placeholder="e.g. 20">
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="crud-price">Price / Day (₹) *</label>
+            <input type="number" id="crud-price" min="0" required placeholder="e.g. 599">
+          </div>
+
+          <div class="form-group mb-4">
+            <label>Facilities / Amenities *</label>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 0.5rem;">
+              <label style="font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="fac-wifi" value="WiFi" checked> Super Wi-Fi
+              </label>
+              <label style="font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="fac-parking" value="Parking" checked> Free Parking
+              </label>
+              <label style="font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="fac-coffee" value="Coffee" checked> Free Coffee
+              </label>
+              <label style="font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="fac-ac" value="AC" checked> Air Conditioning
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="btn-save-workspace">Save Workspace</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Edit Modal (Edit reservation) -->
+  <div class="modal-overlay" id="edit-booking-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Booking Reservation</h3>
+        <button class="modal-close" id="edit-booking-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-booking-form" novalidate>
+          <input type="hidden" id="edit-booking-id">
+          
+          <div class="form-group mb-4">
+            <label for="edit-booking-name">Full Name *</label>
+            <input type="text" id="edit-booking-name" required>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-email">Email Address *</label>
+            <input type="email" id="edit-booking-email" required>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-workspace">Workspace *</label>
+            <select id="edit-booking-workspace" required></select>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-desk-type">Desk / Space Type *</label>
+            <select id="edit-booking-desk-type" required>
+              <option value="Hot Desk">Hot Desk</option>
+              <option value="Dedicated Desk">Dedicated Desk</option>
+              <option value="Private Cabin">Private Cabin</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-meeting-room">Meeting Room Access *</label>
+            <select id="edit-booking-meeting-room" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes (+₹500/hr)</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-date">Reservation Date *</label>
+            <input type="date" id="edit-booking-date" required>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-time">Check-In Time *</label>
+            <input type="time" id="edit-booking-time" required>
+          </div>
+
+          <div class="form-group mb-4">
+            <label for="edit-booking-duration">Duration (Days) *</label>
+            <input type="number" id="edit-booking-duration" min="1" max="30" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Update Reservation</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top-btn" aria-label="Back to top">▲</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
